@@ -10,7 +10,7 @@ def index():
         guess = int(request.form["guess"])
 
         if "number" not in session:
-            session["number"] = random.randint(1, 50)
+            session["number"] = random.randint(1,50)
             session["count"] = 0
 
         session["count"] += 1
@@ -21,16 +21,25 @@ def index():
             session["message"] = "❌ Nah! My number is lower! 🔽"
         else:
             session["message"] = f"🎉 Whoa! You got it in {session['count']} tries! 🏆"
-            session.pop("number")
-            session.pop("count")
+            session["game_over"] = True
+            
 
         return redirect(url_for("index"))
 
     # حالت GET
     message = session.pop("message", "")
     show_game = "number" in session and message != ""
+    
+    game_over = session.get("game_over", False)
+    return render_template("index.html", message=message, show_game=show_game , game_over=game_over)
 
-    return render_template("index.html", message=message, show_game=show_game)
+@app.route("/restart")
+def restart():
+    session["number"] = random.randint(1,50)    
+    session["count"] = 0
+    session.pop("game_over", None)
+    session["message"] = ""    
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)

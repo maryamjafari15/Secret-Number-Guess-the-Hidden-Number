@@ -36,7 +36,7 @@ The game provides hints to help players find the correct number and keeps track 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone (https://github.com/maryamjafari15/Secret-Number-Guess-the-Hidden-Number.git)
 ```
 
 ### 2. Navigate to the project folder
